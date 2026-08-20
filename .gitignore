@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.pyc
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Model checkpoints (large, don't belong in git)
+*.pt
+*.pth
+
+# Data (link to it in the README instead of committing it)
+sample-data/
+*.csv
+
+# OS
+.DS_Store
