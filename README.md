@@ -2,6 +2,16 @@
 
 Classifying 75 butterfly species from images, comparing a CNN trained from scratch against transfer learning with a pretrained ResNet18.
 
+## Results
+
+| Approach | Validation accuracy | Epochs |
+|---|---|---|
+| Custom CNN from scratch | ~63-64% | 40 |
+| ResNet18, frozen backbone | ~84.5% | 40 |
+| ResNet18, layer4 fine-tuned | ~91.6% | +15 |
+
+Fine-tuning the last ResNet block beat the from-scratch CNN by a wide margin and the frozen backbone by about 7 points.
+
 ## Why this project
 
 I wanted to understand not just how to build a CNN, but why transfer learning is usually the better choice on a small dataset. So instead of jumping straight to a pretrained model, I built three versions and compared them directly.
@@ -20,14 +30,6 @@ Loaded a pretrained ResNet18, froze every layer except a new final classificatio
 
 **3. Fine-tuning**
 Unfroze the last ResNet block (`layer4`) and continued training at a much smaller learning rate, letting the model's highest-level features adapt specifically to butterfly patterns.
-
-## Results
-
-| Approach | Validation accuracy | Epochs |
-|---|---|---|
-| Custom CNN from scratch | ~63-64% | 40 |
-| ResNet18, frozen backbone | ~84.5% | 40 |
-| ResNet18, layer4 fine-tuned | ~91.6% | +15 |
 
 ## What I learned
 
